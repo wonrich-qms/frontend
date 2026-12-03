@@ -84,39 +84,39 @@ export function listTanks(token: string | null, signal?: AbortSignal, kind?: Tan
   if (kind) params.set("kind", kind);
   if (activeOnly) params.set("activeOnly", "true");
   const query = params.toString() ? `?${params.toString()}` : "";
-  return request<ProcessingTank[]>(`/api/tanks${query}`, { token, signal, service: "processing" });
+  return request<ProcessingTank[]>(`/api/factory-tanks${query}`, { token, signal, service: "processing" });
 }
 
 export function getTank(id: string, token: string | null): Promise<ProcessingTank> {
-  return request<ProcessingTank>(`/api/tanks/${encodeURIComponent(id)}`, { token, service: "processing" });
+  return request<ProcessingTank>(`/api/factory-tanks/${encodeURIComponent(id)}`, { token, service: "processing" });
 }
 
 export function createTank(body: CreateTankRequest, token: string | null): Promise<ProcessingTank> {
-  return request<ProcessingTank>("/api/tanks", { method: "POST", body, token, service: "processing" });
+  return request<ProcessingTank>("/api/factory-tanks", { method: "POST", body, token, service: "processing" });
 }
 
 export function updateTank(id: string, body: UpdateTankRequest, token: string | null): Promise<ProcessingTank> {
-  return request<ProcessingTank>(`/api/tanks/${encodeURIComponent(id)}`, { method: "PUT", body, token, service: "processing" });
+  return request<ProcessingTank>(`/api/factory-tanks/${encodeURIComponent(id)}`, { method: "PUT", body, token, service: "processing" });
 }
 
 export function changeTankStatus(id: string, status: TankStatus, rowVersion: string | undefined, token: string | null): Promise<ProcessingTank> {
-  return request<ProcessingTank>(`/api/tanks/${encodeURIComponent(id)}/status`, { method: "PUT", body: { status, rowVersion }, token, service: "processing" });
+  return request<ProcessingTank>(`/api/factory-tanks/${encodeURIComponent(id)}/status`, { method: "PUT", body: { status, rowVersion }, token, service: "processing" });
 }
 
 export function deleteTank(id: string, token: string | null): Promise<void> {
-  return request<void>(`/api/tanks/${encodeURIComponent(id)}`, { method: "DELETE", token, service: "processing" });
+  return request<void>(`/api/factory-tanks/${encodeURIComponent(id)}`, { method: "DELETE", token, service: "processing" });
 }
 
 export function listTemperatureLogs(tankId: string, token: string | null, signal?: AbortSignal): Promise<TankTemperatureLogDto[]> {
-  return request<TankTemperatureLogDto[]>(`/api/tanks/${encodeURIComponent(tankId)}/temperature-logs`, { token, signal, service: "processing" });
+  return request<TankTemperatureLogDto[]>(`/api/factory-tanks/${encodeURIComponent(tankId)}/temperature-logs`, { token, signal, service: "processing" });
 }
 
 export function getLastTemperatureLog(tankId: string, token: string | null, signal?: AbortSignal): Promise<TankTemperatureLogDto> {
-  return request<TankTemperatureLogDto>(`/api/tanks/${encodeURIComponent(tankId)}/temperature-logs/last`, { token, signal, service: "processing" });
+  return request<TankTemperatureLogDto>(`/api/factory-tanks/${encodeURIComponent(tankId)}/temperature-logs/last`, { token, signal, service: "processing" });
 }
 
 export function createTemperatureLog(tankId: string, body: CreateTempLogRequest, token: string | null): Promise<TankTemperatureLogDto> {
-  return request<TankTemperatureLogDto>(`/api/tanks/${encodeURIComponent(tankId)}/temperature-logs`, { method: "POST", body, token, service: "processing" });
+  return request<TankTemperatureLogDto>(`/api/factory-tanks/${encodeURIComponent(tankId)}/temperature-logs`, { method: "POST", body, token, service: "processing" });
 }
 
 export const listProcessingTanks = listTanks;
